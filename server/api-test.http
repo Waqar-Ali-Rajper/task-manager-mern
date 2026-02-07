@@ -1,0 +1,41 @@
+# ### STEP 1: Register New User (Apna Data)
+POST http://localhost:5000/api/auth/register
+Content-Type: application/json
+
+{
+  "name": "Waqar Ali",
+  "email": "waqar@gmail.com",
+  "password": "mypass123"
+}
+
+### STEP 2: Login with Same Credentials
+POST http://localhost:5000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "waqar@gmail.com",
+  "password": "mypass123"
+}
+
+### STEP 3: Create Task (Use token from login)
+POST http://localhost:5000/api/tasks
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZiMWY4MjlkLTJmM2ItNDNlZS1iMzlmLWI2OTZlZWQzNWI5MSIsImlhdCI6MTc3MDM3NTgwNCwiZXhwIjoxNzcyOTY3ODA0fQ.eN7raduTkPPu9_X7mgRD989HJefC7clA0Rtudr6R8_4
+
+{
+  "title": "Learn PostgreSQL",
+  "description": "Complete Supabase integration",
+  "priority": "High",
+  "status": "In Progress"
+}
+
+### Update Task
+PUT http://localhost:5000/api/tasks/3133df77-471f-4fae-907b-711001282a3b
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZiMWY4MjlkLTJmM2ItNDNlZS1iMzlmLWI2OTZlZWQzNWI5MSIsImlhdCI6MTc3MDM3NTgwNCwiZXhwIjoxNzcyOTY3ODA0fQ.eN7raduTkPPu9_X7mgRD989HJefC7clA0Rtudr6R8_4
+
+{
+  "title": "Learn PostgreSQL - COMPLETED!",
+  "status": "Completed",
+  "completed": true
+}
